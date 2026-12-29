@@ -252,34 +252,25 @@ button {
   padding: 120px var(--pad) 0;
   position: relative;
 }
+.hero__first {
+  display: flex;
+  align-items: center;
+}
 .hero__orbit {
-  position: absolute;
-  top: 22%;
-  right: clamp(20px, 6vw, 90px);
-  width: clamp(120px, 16vw, 220px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
-  display: grid;
-  place-items: center;
+  flex: 1;
+  display: flex;
+  justify-content: center;
   animation: fade 1s 1.2s both;
 }
-.hero__orbit-text {
-  position: absolute;
-  inset: 0;
-  animation: spin 24s linear infinite;
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  color: var(--muted);
+.hero__photo {
+  width: max(0.8em, 84px);
+  aspect-ratio: 1;
+  height: auto;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: 50%;
+  object-fit: cover;
 }
-.hero__orbit-text span {
-  position: absolute;
-  white-space: nowrap;
-}
-.o-t { top: 8px; left: 50%; translate: -50% 0; }
-.o-b { bottom: 8px; left: 50%; translate: -50% 0; rotate: 180deg; }
-.o-l { left: 8px; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; rotate: 180deg; }
-.o-r { right: 8px; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; }
 
 .hero__status {
   display: flex;
@@ -291,6 +282,7 @@ button {
   animation: fadeUp 0.8s 0.2s both;
 }
 .hero__title {
+  width: max-content;
   margin: 0;
   font-weight: 700;
   font-size: clamp(56px, 15.5vw, 240px);
@@ -307,6 +299,8 @@ button {
   display: flex;
   align-items: baseline;
   gap: 0.15em;
+  /* el asterisco no cuenta para el ancho: la foto se centra sobre MONSALVO */
+  margin-right: -0.65em;
 }
 .hero__line span {
   display: block;
@@ -1201,12 +1195,6 @@ button {
   }
   .hero__actions {
     justify-content: flex-start;
-  }
-  .hero__orbit {
-    top: 14%;
-  }
-  .hero__orbit-text {
-    display: none;
   }
 }
 

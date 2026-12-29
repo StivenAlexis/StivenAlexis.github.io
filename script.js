@@ -6,21 +6,21 @@ const LANG_STORAGE_KEY = "portfolioLang";
 
 const UI = {
   en: {
-    pageTitle: "Stiven Monsalvo — Systems Analyst & Software Developer",
+    pageTitle: "Stiven Monsalvo — Systems Engineer & Software Developer",
     "nav.about": "About",
     "nav.work": "Work",
     "nav.skills": "Skills",
     "nav.contact": "Contact",
-    "hero.status": "Open to new teams — ERP & integrations",
+    "hero.status": "Open to new teams",
     "hero.lead":
-      "Systems analyst and software developer turning business needs into <em>clear technological solutions.</em>",
+      "Systems engineer and software developer turning business needs into <em>clear technological solutions.</em>",
     "hero.work": "See my work",
     "hero.cv": "Download CV",
     "about.eyebrow": "(01) — About",
     "about.big":
-      'Systems Analyst and future Systems Engineer focused on <span class="accent">software analysis</span>, ERP integration and process improvement.',
+      'Information Systems Engineer focused on <span class="accent">software analysis</span>, development and AI.',
     "about.p1":
-      "I turn business needs into working systems: requirements, documentation, and the glue between tools — Odoo, APIs, webhooks and automation, deployed as code in the cloud.",
+      "I turn business needs into working systems: requirements, documentation, and the integrations between tools: APIs, webhooks and automation in the cloud.",
     "about.p2":
       "I have shipped real products for small businesses and academic clients, from an inventory system with 160+ automated tests to a computer-vision prototype for veterinary X-rays.",
     "about.videoLabel": "presentation / video",
@@ -54,21 +54,21 @@ const UI = {
     "k.year": "Year",
   },
   es: {
-    pageTitle: "Stiven Monsalvo — Analista de Sistemas y Desarrollador de Software",
+    pageTitle: "Stiven Monsalvo — Ingeniero en Sistemas y Desarrollador de Software",
     "nav.about": "Acerca de",
     "nav.work": "Trabajos",
     "nav.skills": "Habilidades",
     "nav.contact": "Contacto",
-    "hero.status": "Abierto a nuevos equipos — ERP e integraciones",
+    "hero.status": "Abierto a nuevos equipos",
     "hero.lead":
-      "Analista de sistemas y desarrollador de software que convierte necesidades del negocio en <em>soluciones tecnológicas claras.</em>",
+      "Ingeniero en sistemas y desarrollador de software que convierte necesidades del negocio en <em>soluciones tecnológicas claras.</em>",
     "hero.work": "Ver mis trabajos",
     "hero.cv": "Descargar CV",
     "about.eyebrow": "(01) — Acerca de",
     "about.big":
-      'Analista de Sistemas y futuro Ingeniero en Sistemas enfocado en <span class="accent">análisis de software</span>, integración de ERP y mejora de procesos.',
+      'Ingeniero en Sistemas de Información enfocado en <span class="accent">análisis de software</span>, desarrollo e IA.',
     "about.p1":
-      "Convierto necesidades del negocio en sistemas que funcionan: requisitos, documentación y el pegamento entre herramientas — Odoo, APIs, webhooks y automatización, desplegado como código en la nube.",
+      "Convierto necesidades del negocio en sistemas que funcionan: requisitos, documentación y las integraciones entre herramientas: APIs, webhooks y automatización en la nube.",
     "about.p2":
       "Entregué productos reales para pequeños negocios y clientes académicos, desde un sistema de inventario con más de 160 pruebas automatizadas hasta un prototipo de visión por computadora para radiografías veterinarias.",
     "about.videoLabel": "presentación / video",
@@ -133,192 +133,47 @@ function gallery(id, alts) {
 
 const PROJECTS = [
   {
-    id: "odoo",
-    category: "integration",
-    featured: true,
-    hue: 22,
-    diagram: true,
-    title: { en: "Odoo on AWS", es: "Odoo en AWS" },
-    tagline: {
-      en: "Odoo 17 ERP, CRM and eLearning deployed with Terraform and wired to monitoring and WhatsApp / email alerts.",
-      es: "ERP, CRM y eLearning de Odoo 17 desplegados con Terraform e integrados con monitoreo y alertas por WhatsApp y email.",
-    },
-    description: {
-      en: "Academic team project built around a real case study: a regional supermarket chain that suffered a ransomware attack and ran with no centralized system and no monitoring. We designed and deployed a complete cloud environment as code — Odoo 17 as the business platform, Icinga 2 to watch it, and n8n with Evolution API to turn any outage into an instant WhatsApp and email alert. The whole stack is reproducible with a single terraform apply. The screenshots below come from a local Docker replica of the same stack (email alerts land in a test mailbox; WhatsApp needs a phone linked through Evolution API).",
-      es: "Proyecto académico en equipo basado en un caso real: una cadena regional de supermercados que sufrió un ataque de ransomware y operaba sin sistema centralizado ni monitoreo. Diseñamos y desplegamos como código un entorno cloud completo: Odoo 17 como plataforma de negocio, Icinga 2 para vigilarla, y n8n con Evolution API para convertir cualquier caída en una alerta inmediata por WhatsApp y email. Todo el entorno se reproduce con un único terraform apply. Las capturas de abajo provienen de una réplica local en Docker del mismo stack (los emails de alerta llegan a un buzón de prueba; WhatsApp requiere un teléfono vinculado mediante Evolution API).",
-    },
-    highlights: [
-      {
-        en: "Infrastructure as code: VPC, subnet, internet gateway, route table, three least-privilege security groups, three EC2 instances and Elastic IPs — created with apply, removed with destroy.",
-        es: "Infraestructura como código: VPC, subred, internet gateway, tabla de rutas, tres security groups de mínimo privilegio, tres instancias EC2 y Elastic IPs — se crea con apply y se elimina con destroy.",
-      },
-      {
-        en: "Odoo 17 and PostgreSQL 15 on Docker Compose with persistent volumes: CRM pipeline, eLearning for staff training, sales and inventory, CSV / Excel import-export and database backup / restore.",
-        es: "Odoo 17 y PostgreSQL 15 en Docker Compose con volúmenes persistentes: pipeline de CRM, eLearning para capacitar al personal, ventas e inventario, importación y exportación CSV / Excel y backup / restore de la base.",
-      },
-      {
-        en: "Icinga 2 checks Odoo by ping, TCP port 8069 and CPU / RAM / disk over SSH, using soft and hard states so a network blip never raises a false alarm.",
-        es: "Icinga 2 verifica Odoo por ping, puerto TCP 8069 y CPU / RAM / disco por SSH, con estados soft y hard para que un microcorte de red no genere falsas alarmas.",
-      },
-      {
-        en: "System integration: on every state change Icinga calls an n8n webhook; the workflow branches on down vs. recovered and sends WhatsApp (Evolution API) and Gmail messages.",
-        es: "Integración entre sistemas: ante cada cambio de estado Icinga llama a un webhook de n8n; el flujo se bifurca entre caída y recuperación y envía mensajes por WhatsApp (Evolution API) y Gmail.",
-      },
-      {
-        en: "Validated live: stopping the Odoo instance triggered the alert, restarting it triggered the recovery notice. Internal traffic stays on private IPs inside a single VPC.",
-        es: "Validado en vivo: al detener la instancia de Odoo llegó la alerta y al reiniciarla llegó el aviso de recuperación. El tráfico interno viaja por IPs privadas dentro de una única VPC.",
-      },
-    ],
-    stack: [
-      "Odoo 17",
-      "Terraform",
-      "AWS EC2 / VPC",
-      "Docker Compose",
-      "PostgreSQL",
-      "Icinga 2",
-      "n8n",
-      "Evolution API",
-      "Webhooks",
-      "Bash",
-    ],
-    meta: [
-      { k: "k.type", v: T.academicTeam },
-      { k: "k.role", v: { en: "Terraform & integrations", es: "Terraform e integraciones" } },
-      { k: "k.year", v: { en: "2026", es: "2026" } },
-    ],
-    images: gallery("odoo", [
-      ["Odoo CRM: sales pipeline with opportunities by stage", "Odoo CRM: pipeline de ventas con oportunidades por etapa"],
-      ["Odoo eLearning: course management for staff training", "Odoo eLearning: gestión de cursos para capacitar al personal"],
-      ["Odoo eLearning website: the course catalog trainees see", "Sitio de eLearning de Odoo: el catálogo de cursos que ve el personal"],
-      ["Icinga 2 watching odoo-server: ping, TCP 8069 and HTTP checks all OK", "Icinga 2 vigilando odoo-server: checks de ping, TCP 8069 y HTTP en OK"],
-      ["Outage: Icinga marks odoo-server as DOWN and raises critical service problems", "Caída: Icinga marca odoo-server como DOWN y levanta problemas críticos de servicio"],
-      ["n8n workflow: Webhook → Switch → WhatsApp (Evolution API) and email", "Workflow de n8n: Webhook → Switch → WhatsApp (Evolution API) y email"],
-      ["n8n run triggered by the Icinga webhook: the outage branch executed", "Ejecución de n8n disparada por el webhook de Icinga: se ejecutó la rama de caída"],
-      ["Alert email received automatically when Odoo went down", "Email de alerta recibido automáticamente cuando Odoo se cayó"],
-      ["Recovery notice sent once Odoo came back", "Aviso de recuperación enviado cuando Odoo volvió"],
-    ]),
-    links: [{ kind: "repo", url: "https://github.com/StivenAlexis/odoo-aws-terraform" }],
-  },
-  {
-    id: "powerbi",
-    category: "integration",
-    hue: 48,
-    title: { en: "Power BI Embed Platform", es: "Plataforma Power BI Embed" },
-    tagline: {
-      en: "Flask platform that embeds Power BI reports behind Azure AD, with public links and a private JWT API.",
-      es: "Plataforma Flask que incrusta reportes de Power BI con Azure AD, enlaces públicos y una API privada con JWT.",
-    },
-    description: {
-      en: "A multi-tenant Flask application for embedding Microsoft Power BI reports in other products. It authenticates against Azure AD, manages tenants, workspaces and reports, generates shareable public links and exposes a private client API protected with JWT. It also tracks visits with a privacy-first approach and traces an Anthropic-powered chat flow with Langfuse. I worked on it as part of a team of developers.",
-      es: "Aplicación Flask multi-tenant para incrustar reportes de Microsoft Power BI dentro de otros productos. Autentica contra Azure AD, administra tenants, workspaces y reportes, genera enlaces públicos compartibles y expone una API privada para clientes protegida con JWT. Además registra visitas con un enfoque de privacidad y traza un flujo de chat con Anthropic mediante Langfuse. Trabajé en él como parte de un equipo de desarrolladores.",
-    },
-    highlights: [
-      {
-        en: "Azure AD authentication and Power BI REST API integration for reports, datasets and workspaces.",
-        es: "Autenticación con Azure AD e integración con la API REST de Power BI para reportes, datasets y workspaces.",
-      },
-      {
-        en: "Public share links plus a private client API with client credentials and JWT.",
-        es: "Enlaces públicos compartibles y una API privada para clientes con client credentials y JWT.",
-      },
-      {
-        en: "Credentials encrypted with Fernet, automatic retry on database connection failures, Docker deployment with PostgreSQL.",
-        es: "Credenciales cifradas con Fernet, reintento automático ante fallas de conexión a la base y despliegue con Docker y PostgreSQL.",
-      },
-      {
-        en: "AI chat with tool calls and schema retrieval, traced end to end with Langfuse.",
-        es: "Chat con IA con tool calls y recuperación de esquema, trazado de punta a punta con Langfuse.",
-      },
-    ],
-    stack: ["Python", "Flask", "Power BI REST API", "Azure AD", "PostgreSQL", "Docker", "JWT", "Langfuse"],
-    meta: [
-      { k: "k.type", v: T.team },
-      { k: "k.role", v: T.contributor },
-      { k: "k.year", v: { en: "2026", es: "2026" } },
-    ],
-    links: [{ kind: "repo", url: "https://github.com/gonzalocandia92/powerbi-flask-embed" }],
-  },
-  {
-    id: "chatbot",
+    id: "vetvision",
     category: "ai",
-    hue: 200,
-    title: { en: "Sales Chatbot POC", es: "POC Chatbot de ventas" },
+    hue: 175,
+    title: { en: "VetVision AI", es: "VetVision AI" },
     tagline: {
-      en: "Ask sales questions in plain language: Claude writes the DAX, Microsoft Fabric runs it.",
-      es: "Preguntas de ventas en lenguaje natural: Claude escribe el DAX y Microsoft Fabric lo ejecuta.",
+      en: "AI-assisted reading of canine chest X-rays: a functional academic prototype.",
+      es: "Lectura asistida por IA de radiografías torácicas caninas: un prototipo académico funcional.",
     },
     description: {
-      en: "Proof of concept of a conversational assistant over a Microsoft Fabric semantic model. The user asks in free text, Claude turns the question and the model schema into a DAX query, the query runs against Fabric, and Claude answers from the real results. The generated DAX is shown under every answer so numbers can always be checked.",
-      es: "Prueba de concepto de un asistente conversacional sobre un modelo semántico de Microsoft Fabric. El usuario pregunta en texto libre, Claude convierte la pregunta y el esquema del modelo en una consulta DAX, la consulta se ejecuta en Fabric y Claude responde a partir de los resultados reales. La consulta DAX generada se muestra debajo de cada respuesta para poder verificar los números.",
+      en: "Final degree project built with Lucas Quintana. A web MVP that helps veterinarians read canine chest X-rays in three stages: thoracic region check, healthy vs. unhealthy triage and detection of five findings. The vet keeps the diagnosis. Academic, experimental prototype, not validated for clinical use.",
+      es: "Proyecto Final de Grado desarrollado con Lucas Quintana. Un MVP web que asiste al veterinario en la lectura de radiografías torácicas caninas en tres etapas: identificación de la región torácica, triaje sano / no sano y detección de cinco hallazgos. El diagnóstico sigue siendo del veterinario. Prototipo académico y experimental, sin validación para uso clínico.",
     },
     highlights: [
       {
-        en: "Two-step flow with the Claude API and prompt caching: question → DAX → answer.",
-        es: "Flujo en dos pasos con la API de Claude y prompt caching: pregunta → DAX → respuesta.",
+        en: "Current model (v18): 0.916 balanced accuracy for the region check, 0.810 AUC for triage and 0.792 macro AUC for findings. The 0.85 AUC goal for findings has not been reached yet.",
+        es: "Modelo vigente (v18): exactitud balanceada de 0,916 en región torácica, AUC 0,810 en triaje y AUC macro 0,792 en hallazgos. El objetivo de AUC 0,85 en hallazgos todavía no se alcanzó.",
       },
       {
-        en: "MSAL device-code authentication and DAX execution against the Fabric REST API.",
-        es: "Autenticación MSAL con device code y ejecución de DAX contra la API REST de Fabric.",
+        en: "Reproducible ML workflow with MLflow experiment tracking, DVC data versioning and fixed validation splits.",
+        es: "Flujo de ML reproducible con MLflow para seguimiento de experimentos, DVC para versionar datos y particiones de validación fijas.",
       },
       {
-        en: "Transparent by design: the executed query is displayed, which makes hallucinated data easy to spot.",
-        es: "Transparente por diseño: se muestra la consulta ejecutada, lo que permite detectar datos inventados.",
+        en: "Next.js 16 + Tailwind landing page, bilingual ES / EN, with an interactive radiograph viewer.",
+        es: "Landing en Next.js 16 + Tailwind, bilingüe ES / EN, con un visor interactivo de radiografías.",
       },
     ],
-    stack: ["Python", "Flask", "Claude API", "Microsoft Fabric", "DAX", "MSAL"],
+    stack: ["Python", "PyTorch", "torchxrayvision", "MLflow", "DVC", "FastAPI", "ONNX Runtime", "AWS", "Next.js", "Tailwind"],
     meta: [
-      { k: "k.type", v: T.poc },
-      { k: "k.role", v: T.developer },
-      { k: "k.year", v: { en: "2026", es: "2026" } },
+      { k: "k.type", v: T.thesis },
+      { k: "k.role", v: { en: "ML pipeline & landing", es: "Pipeline de ML y landing" } },
+      { k: "k.status", v: T.prototype },
     ],
-    links: [{ kind: "repo", url: "https://github.com/StivenAlexis/ChatbotPoc" }],
-  },
-  {
-    id: "gestoria",
-    category: "ai",
-    hue: 262,
-    title: { en: "GestorIA", es: "GestorIA" },
-    tagline: {
-      en: "Multi-tenant AI backend and admin panel to plug an assistant into any business's WhatsApp or website.",
-      es: "Backend de IA multi-tenant y panel de administración para conectar un asistente al WhatsApp o la web de cualquier negocio.",
-    },
-    description: {
-      en: "White-label SaaS infrastructure. Each client company is just a Firestore document with its own API key and system prompt, so onboarding a new business needs no deploy. A FastAPI core exposes one chat endpoint that any channel — a WhatsApp bot, a web widget — can call, and stores conversations per tenant. A Next.js admin panel lets the team manage companies and moderate generated marketing content, always through the API so client keys never reach the browser.",
-      es: "Infraestructura SaaS de marca blanca. Cada empresa cliente es solo un documento en Firestore con su propia API key y prompt de sistema, por lo que dar de alta un negocio no requiere deploy. Un núcleo en FastAPI expone un único endpoint de chat que puede llamar cualquier canal (un bot de WhatsApp, un widget web) y guarda las conversaciones por tenant. Un panel en Next.js permite gestionar empresas y moderar el contenido de marketing generado, siempre a través de la API para que las claves de los clientes nunca lleguen al navegador.",
-    },
-    highlights: [
-      {
-        en: "API-key middleware with strict per-tenant isolation; a client can be switched off live.",
-        es: "Middleware de API key con aislamiento estricto por tenant; un cliente puede desactivarse en caliente.",
-      },
-      {
-        en: "Channel-agnostic design: text in, text out — the same backend serves WhatsApp, web and more.",
-        es: "Diseño agnóstico al canal: texto de entrada, texto de salida — el mismo backend sirve a WhatsApp, web y más.",
-      },
-      {
-        en: "Admin panel with a staff allowlist and server-side proxy routes; Content Studio approve / reject workflow.",
-        es: "Panel con allowlist de personal y rutas proxy del lado del servidor; flujo de aprobar / rechazar en Content Studio.",
-      },
-      {
-        en: "Public landing page, deployed alongside the core API on Render and Vercel.",
-        es: "Landing page pública, desplegada junto al core API en Render y Vercel.",
-      },
-    ],
-    stack: ["Python", "FastAPI", "Firestore", "Gemini API", "Next.js", "TypeScript", "Tailwind", "Render", "Vercel"],
-    meta: [
-      { k: "k.type", v: T.product },
-      { k: "k.role", v: T.fullstack },
-      { k: "k.year", v: { en: "2026", es: "2026" } },
-    ],
-    images: gallery("gestoria", [
-      ["GestorIA landing hero with a control panel mockup", "Hero de la landing de GestorIA con un mockup del panel de control"],
-      ["The three modules: messaging, Content Studio and assisted ads", "Los tres módulos: mensajería, Content Studio y anuncios asistidos"],
-      ["A day with GestorIA timeline section", "Sección con la línea de tiempo de un día con GestorIA"],
-      ["Mobile view of the landing page", "Vista móvil de la landing"],
+    images: gallery("vetvision", [
+      ["VetVision AI landing hero", "Hero de la landing de VetVision AI"],
+      ["Interactive radiograph viewer with detected findings", "Visor interactivo de radiografías con hallazgos detectados"],
+      ["From radiograph to report in four steps", "De la radiografía al informe en cuatro pasos"],
+      ["Mobile landing page", "Landing en versión móvil"],
     ]),
     links: [
-      { kind: "demo", url: "https://gestoriacore.com.ar" },
-      { kind: "repo", label: { en: "Landing repository", es: "Repositorio de la landing" }, url: "https://github.com/StivenAlexis/GestorIA-web" },
+      { kind: "demo", url: "https://vetvision.com.ar" },
+      { kind: "repo", label: { en: "Landing repository", es: "Repositorio de la landing" }, url: "https://github.com/StivenAlexis/VetVisionPage" },
     ],
     privateNote: true,
   },
@@ -361,92 +216,6 @@ const PROJECTS = [
       ["Mobile storefront", "Tienda en versión móvil"],
     ]),
     links: [{ kind: "demo", url: "https://fionalashes.com.ar" }],
-    privateNote: true,
-  },
-  {
-    id: "vetvision",
-    category: "ai",
-    hue: 175,
-    title: { en: "VetVision AI", es: "VetVision AI" },
-    tagline: {
-      en: "AI-assisted radiology for dogs and cats, with a first-stage classifier at 92.45% balanced accuracy.",
-      es: "Radiología asistida por IA para perros y gatos, con un clasificador de primera etapa al 92,45 % de exactitud balanceada.",
-    },
-    description: {
-      en: "Final degree project built with a teammate, aimed at a real Latin American market. A cascade of models: stage 0 filters thorax from non-thorax X-rays, later stages triage healthy vs. unhealthy and classify the pathology. Stage 0 was trained on 8,015 real radiographs from a veterinary teaching hospital and reaches 92.45% balanced accuracy on 1,603 images the model never saw, after partial fine-tuning of a DenseNet backbone. I also built the bilingual landing page. Academic prototype — not a certified medical device.",
-      es: "Proyecto final de grado desarrollado con un compañero, pensado para un mercado real de Latinoamérica. Una cascada de modelos: la etapa 0 separa radiografías de tórax de las que no lo son, y las siguientes hacen triaje sano / no sano y clasifican la patología. La etapa 0 se entrenó con 8.015 radiografías reales de un hospital veterinario universitario y alcanza 92,45 % de exactitud balanceada sobre 1.603 imágenes nunca vistas, tras un fine-tuning parcial de un backbone DenseNet. También construí la landing page bilingüe. Prototipo académico — no es un dispositivo médico certificado.",
-    },
-    highlights: [
-      {
-        en: "Three documented training runs: the second stalled at 85%, which showed the limit was model capacity, so the third unfroze part of the network and reached 92.45%.",
-        es: "Tres entrenamientos documentados: el segundo se estancó en 85 %, lo que mostró que el límite era la capacidad del modelo; el tercero descongeló parte de la red y llegó a 92,45 %.",
-      },
-      {
-        en: "Reproducible ML workflow with MLflow experiment tracking, DVC data versioning and fixed validation splits.",
-        es: "Flujo de ML reproducible con MLflow para seguimiento de experimentos, DVC para versionar datos y particiones de validación fijas.",
-      },
-      {
-        en: "Next.js 16 + Tailwind landing page, bilingual ES / EN, with an interactive radiograph viewer.",
-        es: "Landing en Next.js 16 + Tailwind, bilingüe ES / EN, con un visor interactivo de radiografías.",
-      },
-    ],
-    stack: ["Python", "PyTorch", "torchxrayvision", "MLflow", "DVC", "Flask", "Next.js", "Tailwind"],
-    meta: [
-      { k: "k.type", v: T.thesis },
-      { k: "k.role", v: { en: "ML pipeline & landing", es: "Pipeline de ML y landing" } },
-      { k: "k.status", v: T.inProgress },
-    ],
-    images: gallery("vetvision", [
-      ["VetVision AI landing hero", "Hero de la landing de VetVision AI"],
-      ["Interactive radiograph viewer with detected findings", "Visor interactivo de radiografías con hallazgos detectados"],
-      ["From radiograph to report in four steps", "De la radiografía al informe en cuatro pasos"],
-      ["Mobile landing page", "Landing en versión móvil"],
-    ]),
-    links: [
-      { kind: "demo", url: "https://vetvision.com.ar" },
-      { kind: "repo", label: { en: "Landing repository", es: "Repositorio de la landing" }, url: "https://github.com/StivenAlexis/VetVisionPage" },
-    ],
-    privateNote: true,
-  },
-  {
-    id: "cartcontrol",
-    category: "apps",
-    hue: 130,
-    title: { en: "CartControl", es: "CartControl" },
-    tagline: {
-      en: "Multi-company PWA to manage installment-credit portfolios and field collectors.",
-      es: "PWA multi-empresa para gestionar carteras de créditos en cuotas y cobradores en campo.",
-    },
-    description: {
-      en: "SaaS for the Argentine market. Owners manage clients, credits and daily, weekly or monthly installments, while collectors record payments from the field with a daily route on a map, balance validation and mandatory photo evidence above a threshold. Personal data is encrypted at field level, subscriptions are designed to bill through Mercado Pago and the collector app is designed offline-first. Built from a written specification, sprint by sprint.",
-      es: "SaaS para el mercado argentino. Los jefes gestionan clientes, créditos y cuotas diarias, semanales o mensuales, mientras los cobradores registran pagos en campo con una ruta diaria en mapa, validación de saldo y foto obligatoria por encima de un monto. Los datos personales se cifran a nivel de campo, las suscripciones están pensadas para cobrarse con Mercado Pago y la app del cobrador es offline-first por diseño. Construido a partir de una especificación escrita, sprint por sprint.",
-    },
-    highlights: [
-      {
-        en: "Google sign-in with its own JWT and a role hierarchy: platform admin → owner → collector.",
-        es: "Login con Google y JWT propio con jerarquía de roles: administrador de plataforma → jefe → cobrador.",
-      },
-      {
-        en: "AES-256 field encryption for personal data; decrypted values are never logged.",
-        es: "Cifrado AES-256 de datos personales a nivel de campo; los valores descifrados nunca se loguean.",
-      },
-      {
-        en: "PostgreSQL prepared with logical replication for upcoming offline sync with PowerSync.",
-        es: "PostgreSQL preparado con replicación lógica para la próxima sincronización offline con PowerSync.",
-      },
-    ],
-    stack: ["React", "Vite", "TypeScript", "Tailwind", "Node.js", "Express", "Prisma", "PostgreSQL", "Docker"],
-    meta: [
-      { k: "k.type", v: T.product },
-      { k: "k.role", v: T.fullstack },
-      { k: "k.status", v: T.inProgress },
-    ],
-    images: gallery("cartcontrol", [
-      ["Mobile app: owner dashboard, collector route and payment registration", "App móvil: panel del jefe, ruta del cobrador y registro de pago"],
-      ["Desktop login screen", "Pantalla de ingreso en escritorio"],
-      ["Mobile login screen", "Pantalla de ingreso en móvil"],
-    ]),
-    links: [{ kind: "demo", url: "https://carteras-omega.vercel.app" }],
     privateNote: true,
   },
   {
@@ -527,6 +296,236 @@ const PROJECTS = [
     privateNote: true,
   },
   {
+    id: "powerbi",
+    category: "integration",
+    hue: 48,
+    title: { en: "Power BI Embed Platform", es: "Plataforma Power BI Embed" },
+    tagline: {
+      en: "Flask platform that embeds Power BI reports behind Azure AD, with public links and a private JWT API.",
+      es: "Plataforma Flask que incrusta reportes de Power BI con Azure AD, enlaces públicos y una API privada con JWT.",
+    },
+    description: {
+      en: "A multi-tenant Flask application for embedding Microsoft Power BI reports in other products. It authenticates against Azure AD, manages tenants, workspaces and reports, generates shareable public links and exposes a private client API protected with JWT. It also tracks visits with a privacy-first approach and traces an Anthropic-powered chat flow with Langfuse. I worked on it as part of a team of developers.",
+      es: "Aplicación Flask multi-tenant para incrustar reportes de Microsoft Power BI dentro de otros productos. Autentica contra Azure AD, administra tenants, workspaces y reportes, genera enlaces públicos compartibles y expone una API privada para clientes protegida con JWT. Además registra visitas con un enfoque de privacidad y traza un flujo de chat con Anthropic mediante Langfuse. Trabajé en él como parte de un equipo de desarrolladores.",
+    },
+    highlights: [
+      {
+        en: "Azure AD authentication and Power BI REST API integration for reports, datasets and workspaces.",
+        es: "Autenticación con Azure AD e integración con la API REST de Power BI para reportes, datasets y workspaces.",
+      },
+      {
+        en: "Public share links plus a private client API with client credentials and JWT.",
+        es: "Enlaces públicos compartibles y una API privada para clientes con client credentials y JWT.",
+      },
+      {
+        en: "Credentials encrypted with Fernet, automatic retry on database connection failures, Docker deployment with PostgreSQL.",
+        es: "Credenciales cifradas con Fernet, reintento automático ante fallas de conexión a la base y despliegue con Docker y PostgreSQL.",
+      },
+      {
+        en: "AI chat with tool calls and schema retrieval, traced end to end with Langfuse.",
+        es: "Chat con IA con tool calls y recuperación de esquema, trazado de punta a punta con Langfuse.",
+      },
+    ],
+    stack: ["Python", "Flask", "Power BI REST API", "Azure AD", "PostgreSQL", "Docker", "JWT", "Langfuse"],
+    meta: [
+      { k: "k.type", v: T.team },
+      { k: "k.role", v: T.contributor },
+      { k: "k.year", v: { en: "2026", es: "2026" } },
+    ],
+    links: [{ kind: "repo", url: "https://github.com/gonzalocandia92/powerbi-flask-embed" }],
+  },
+  {
+    id: "gestoria",
+    category: "ai",
+    hue: 262,
+    title: { en: "GestorIA", es: "GestorIA" },
+    tagline: {
+      en: "Multi-tenant AI backend and admin panel to plug an assistant into any business's WhatsApp or website.",
+      es: "Backend de IA multi-tenant y panel de administración para conectar un asistente al WhatsApp o la web de cualquier negocio.",
+    },
+    description: {
+      en: "White-label SaaS infrastructure. Each client company is just a Firestore document with its own API key and system prompt, so onboarding a new business needs no deploy. A FastAPI core exposes one chat endpoint that any channel — a WhatsApp bot, a web widget — can call, and stores conversations per tenant. A Next.js admin panel lets the team manage companies and moderate generated marketing content, always through the API so client keys never reach the browser.",
+      es: "Infraestructura SaaS de marca blanca. Cada empresa cliente es solo un documento en Firestore con su propia API key y prompt de sistema, por lo que dar de alta un negocio no requiere deploy. Un núcleo en FastAPI expone un único endpoint de chat que puede llamar cualquier canal (un bot de WhatsApp, un widget web) y guarda las conversaciones por tenant. Un panel en Next.js permite gestionar empresas y moderar el contenido de marketing generado, siempre a través de la API para que las claves de los clientes nunca lleguen al navegador.",
+    },
+    highlights: [
+      {
+        en: "API-key middleware with strict per-tenant isolation; a client can be switched off live.",
+        es: "Middleware de API key con aislamiento estricto por tenant; un cliente puede desactivarse en caliente.",
+      },
+      {
+        en: "Channel-agnostic design: text in, text out — the same backend serves WhatsApp, web and more.",
+        es: "Diseño agnóstico al canal: texto de entrada, texto de salida — el mismo backend sirve a WhatsApp, web y más.",
+      },
+      {
+        en: "Admin panel with a staff allowlist and server-side proxy routes; Content Studio approve / reject workflow.",
+        es: "Panel con allowlist de personal y rutas proxy del lado del servidor; flujo de aprobar / rechazar en Content Studio.",
+      },
+      {
+        en: "Public landing page, deployed alongside the core API on Render and Vercel.",
+        es: "Landing page pública, desplegada junto al core API en Render y Vercel.",
+      },
+    ],
+    stack: ["Python", "FastAPI", "Firestore", "Gemini API", "Next.js", "TypeScript", "Tailwind", "Render", "Vercel"],
+    meta: [
+      { k: "k.type", v: T.product },
+      { k: "k.role", v: T.fullstack },
+      { k: "k.year", v: { en: "2026", es: "2026" } },
+    ],
+    images: gallery("gestoria", [
+      ["GestorIA landing hero with a control panel mockup", "Hero de la landing de GestorIA con un mockup del panel de control"],
+      ["The three modules: messaging, Content Studio and assisted ads", "Los tres módulos: mensajería, Content Studio y anuncios asistidos"],
+      ["A day with GestorIA timeline section", "Sección con la línea de tiempo de un día con GestorIA"],
+      ["Mobile view of the landing page", "Vista móvil de la landing"],
+    ]),
+    links: [
+      { kind: "demo", url: "https://gestoriacore.com.ar" },
+      { kind: "repo", label: { en: "Landing repository", es: "Repositorio de la landing" }, url: "https://github.com/StivenAlexis/GestorIA-web" },
+    ],
+    privateNote: true,
+  },
+  {
+    id: "cartcontrol",
+    category: "apps",
+    hue: 130,
+    title: { en: "CartControl", es: "CartControl" },
+    tagline: {
+      en: "Multi-company PWA to manage installment-credit portfolios and field collectors.",
+      es: "PWA multi-empresa para gestionar carteras de créditos en cuotas y cobradores en campo.",
+    },
+    description: {
+      en: "SaaS for the Argentine market. Owners manage clients, credits and daily, weekly or monthly installments, while collectors record payments from the field with a daily route on a map, balance validation and mandatory photo evidence above a threshold. Personal data is encrypted at field level, subscriptions are designed to bill through Mercado Pago and the collector app is designed offline-first. Built from a written specification, sprint by sprint.",
+      es: "SaaS para el mercado argentino. Los jefes gestionan clientes, créditos y cuotas diarias, semanales o mensuales, mientras los cobradores registran pagos en campo con una ruta diaria en mapa, validación de saldo y foto obligatoria por encima de un monto. Los datos personales se cifran a nivel de campo, las suscripciones están pensadas para cobrarse con Mercado Pago y la app del cobrador es offline-first por diseño. Construido a partir de una especificación escrita, sprint por sprint.",
+    },
+    highlights: [
+      {
+        en: "Google sign-in with its own JWT and a role hierarchy: platform admin → owner → collector.",
+        es: "Login con Google y JWT propio con jerarquía de roles: administrador de plataforma → jefe → cobrador.",
+      },
+      {
+        en: "AES-256 field encryption for personal data; decrypted values are never logged.",
+        es: "Cifrado AES-256 de datos personales a nivel de campo; los valores descifrados nunca se loguean.",
+      },
+      {
+        en: "PostgreSQL prepared with logical replication for upcoming offline sync with PowerSync.",
+        es: "PostgreSQL preparado con replicación lógica para la próxima sincronización offline con PowerSync.",
+      },
+    ],
+    stack: ["React", "Vite", "TypeScript", "Tailwind", "Node.js", "Express", "Prisma", "PostgreSQL", "Docker"],
+    meta: [
+      { k: "k.type", v: T.product },
+      { k: "k.role", v: T.fullstack },
+      { k: "k.status", v: T.inProgress },
+    ],
+    images: gallery("cartcontrol", [
+      ["Mobile app: owner dashboard, collector route and payment registration", "App móvil: panel del jefe, ruta del cobrador y registro de pago"],
+      ["Desktop login screen", "Pantalla de ingreso en escritorio"],
+      ["Mobile login screen", "Pantalla de ingreso en móvil"],
+    ]),
+    links: [{ kind: "demo", url: "https://carteras-omega.vercel.app" }],
+    privateNote: true,
+  },
+  {
+    id: "chatbot",
+    category: "ai",
+    hue: 200,
+    title: { en: "Sales Chatbot POC", es: "POC Chatbot de ventas" },
+    tagline: {
+      en: "Ask sales questions in plain language: Claude writes the DAX, Microsoft Fabric runs it.",
+      es: "Preguntas de ventas en lenguaje natural: Claude escribe el DAX y Microsoft Fabric lo ejecuta.",
+    },
+    description: {
+      en: "Proof of concept of a conversational assistant over a Microsoft Fabric semantic model. The user asks in free text, Claude turns the question and the model schema into a DAX query, the query runs against Fabric, and Claude answers from the real results. The generated DAX is shown under every answer so numbers can always be checked.",
+      es: "Prueba de concepto de un asistente conversacional sobre un modelo semántico de Microsoft Fabric. El usuario pregunta en texto libre, Claude convierte la pregunta y el esquema del modelo en una consulta DAX, la consulta se ejecuta en Fabric y Claude responde a partir de los resultados reales. La consulta DAX generada se muestra debajo de cada respuesta para poder verificar los números.",
+    },
+    highlights: [
+      {
+        en: "Two-step flow with the Claude API and prompt caching: question → DAX → answer.",
+        es: "Flujo en dos pasos con la API de Claude y prompt caching: pregunta → DAX → respuesta.",
+      },
+      {
+        en: "MSAL device-code authentication and DAX execution against the Fabric REST API.",
+        es: "Autenticación MSAL con device code y ejecución de DAX contra la API REST de Fabric.",
+      },
+      {
+        en: "Transparent by design: the executed query is displayed, which makes hallucinated data easy to spot.",
+        es: "Transparente por diseño: se muestra la consulta ejecutada, lo que permite detectar datos inventados.",
+      },
+    ],
+    stack: ["Python", "Flask", "Claude API", "Microsoft Fabric", "DAX", "MSAL"],
+    meta: [
+      { k: "k.type", v: T.poc },
+      { k: "k.role", v: T.developer },
+      { k: "k.year", v: { en: "2026", es: "2026" } },
+    ],
+    links: [{ kind: "repo", url: "https://github.com/StivenAlexis/ChatbotPoc" }],
+  },
+  {
+    id: "odoo",
+    category: "integration",
+    hue: 22,
+    diagram: true,
+    title: { en: "Odoo on AWS", es: "Odoo en AWS" },
+    tagline: {
+      en: "Odoo 17 ERP, CRM and eLearning deployed with Terraform and wired to monitoring and WhatsApp / email alerts.",
+      es: "ERP, CRM y eLearning de Odoo 17 desplegados con Terraform e integrados con monitoreo y alertas por WhatsApp y email.",
+    },
+    description: {
+      en: "Academic team project built around a real case study: a regional supermarket chain that suffered a ransomware attack and ran with no centralized system and no monitoring. We designed and deployed a complete cloud environment as code — Odoo 17 as the business platform, Icinga 2 to watch it, and n8n with Evolution API to turn any outage into an instant WhatsApp and email alert. The whole stack is reproducible with a single terraform apply. The screenshots below come from a local Docker replica of the same stack (email alerts land in a test mailbox; WhatsApp needs a phone linked through Evolution API).",
+      es: "Proyecto académico en equipo basado en un caso real: una cadena regional de supermercados que sufrió un ataque de ransomware y operaba sin sistema centralizado ni monitoreo. Diseñamos y desplegamos como código un entorno cloud completo: Odoo 17 como plataforma de negocio, Icinga 2 para vigilarla, y n8n con Evolution API para convertir cualquier caída en una alerta inmediata por WhatsApp y email. Todo el entorno se reproduce con un único terraform apply. Las capturas de abajo provienen de una réplica local en Docker del mismo stack (los emails de alerta llegan a un buzón de prueba; WhatsApp requiere un teléfono vinculado mediante Evolution API).",
+    },
+    highlights: [
+      {
+        en: "Infrastructure as code: VPC, subnet, internet gateway, route table, three least-privilege security groups, three EC2 instances and Elastic IPs — created with apply, removed with destroy.",
+        es: "Infraestructura como código: VPC, subred, internet gateway, tabla de rutas, tres security groups de mínimo privilegio, tres instancias EC2 y Elastic IPs — se crea con apply y se elimina con destroy.",
+      },
+      {
+        en: "Odoo 17 and PostgreSQL 15 on Docker Compose with persistent volumes: CRM pipeline, eLearning for staff training, sales and inventory, CSV / Excel import-export and database backup / restore.",
+        es: "Odoo 17 y PostgreSQL 15 en Docker Compose con volúmenes persistentes: pipeline de CRM, eLearning para capacitar al personal, ventas e inventario, importación y exportación CSV / Excel y backup / restore de la base.",
+      },
+      {
+        en: "Icinga 2 checks Odoo by ping, TCP port 8069 and CPU / RAM / disk over SSH, using soft and hard states so a network blip never raises a false alarm.",
+        es: "Icinga 2 verifica Odoo por ping, puerto TCP 8069 y CPU / RAM / disco por SSH, con estados soft y hard para que un microcorte de red no genere falsas alarmas.",
+      },
+      {
+        en: "System integration: on every state change Icinga calls an n8n webhook; the workflow branches on down vs. recovered and sends WhatsApp (Evolution API) and Gmail messages.",
+        es: "Integración entre sistemas: ante cada cambio de estado Icinga llama a un webhook de n8n; el flujo se bifurca entre caída y recuperación y envía mensajes por WhatsApp (Evolution API) y Gmail.",
+      },
+      {
+        en: "Validated live: stopping the Odoo instance triggered the alert, restarting it triggered the recovery notice. Internal traffic stays on private IPs inside a single VPC.",
+        es: "Validado en vivo: al detener la instancia de Odoo llegó la alerta y al reiniciarla llegó el aviso de recuperación. El tráfico interno viaja por IPs privadas dentro de una única VPC.",
+      },
+    ],
+    stack: [
+      "Odoo 17",
+      "Terraform",
+      "AWS EC2 / VPC",
+      "Docker Compose",
+      "PostgreSQL",
+      "Icinga 2",
+      "n8n",
+      "Evolution API",
+      "Webhooks",
+      "Bash",
+    ],
+    meta: [
+      { k: "k.type", v: T.academicTeam },
+      { k: "k.role", v: { en: "Terraform & integrations", es: "Terraform e integraciones" } },
+      { k: "k.year", v: { en: "2026", es: "2026" } },
+    ],
+    images: gallery("odoo", [
+      ["Odoo CRM: sales pipeline with opportunities by stage", "Odoo CRM: pipeline de ventas con oportunidades por etapa"],
+      ["Odoo eLearning: course management for staff training", "Odoo eLearning: gestión de cursos para capacitar al personal"],
+      ["Odoo eLearning website: the course catalog trainees see", "Sitio de eLearning de Odoo: el catálogo de cursos que ve el personal"],
+      ["Icinga 2 watching odoo-server: ping, TCP 8069 and HTTP checks all OK", "Icinga 2 vigilando odoo-server: checks de ping, TCP 8069 y HTTP en OK"],
+      ["Outage: Icinga marks odoo-server as DOWN and raises critical service problems", "Caída: Icinga marca odoo-server como DOWN y levanta problemas críticos de servicio"],
+      ["n8n workflow: Webhook → Switch → WhatsApp (Evolution API) and email", "Workflow de n8n: Webhook → Switch → WhatsApp (Evolution API) y email"],
+      ["n8n run triggered by the Icinga webhook: the outage branch executed", "Ejecución de n8n disparada por el webhook de Icinga: se ejecutó la rama de caída"],
+      ["Alert email received automatically when Odoo went down", "Email de alerta recibido automáticamente cuando Odoo se cayó"],
+      ["Recovery notice sent once Odoo came back", "Aviso de recuperación enviado cuando Odoo volvió"],
+    ]),
+    links: [{ kind: "repo", url: "https://github.com/StivenAlexis/odoo-aws-terraform" }],
+  },
+  {
     id: "ofertabot",
     category: "ai",
     hue: 300,
@@ -599,18 +598,16 @@ const PROJECTS = [
 /* skills: plain strings are language-neutral; [en, es] pairs are translated */
 const SKILLS = [
   {
-    hot: true,
+    title: { en: "Programming & Development", es: "Programación y desarrollo" },
+    items: ["Python", "TypeScript", "JavaScript", "Node.js", "Java", "React", "Next.js", "Flask", "FastAPI", "Tailwind", "HTML", "CSS"],
+  },
+  {
     title: { en: "ERP & Integrations", es: "ERP e integraciones" },
     items: ["Odoo 17", ["REST APIs", "APIs REST"], "Webhooks", "n8n", "Evolution API", "Power BI", "Microsoft Fabric"],
   },
   {
-    hot: true,
     title: { en: "Cloud & DevOps", es: "Cloud y DevOps" },
     items: ["AWS (EC2, VPC)", "Terraform", "Docker", "Docker Compose", "Icinga 2", "GitHub Actions", "Firebase", "Vercel", "Cloudflare Workers"],
-  },
-  {
-    title: { en: "Programming & Development", es: "Programación y desarrollo" },
-    items: ["Python", "TypeScript", "JavaScript", "Node.js", "Java", "React", "Next.js", "Flask", "FastAPI", "Tailwind", "HTML", "CSS"],
   },
   {
     title: { en: "Databases", es: "Bases de datos" },
